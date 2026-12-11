@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'book_list' %}">← Back to catalog</a>
+<section class="detail-card">
+  <div class="detail-cover">
+    {% if book.cover_image %}<img src="{{ book.cover_image.url }}" alt="Cover of {{ book.title }}">
+    {% else %}<div class="cover-placeholder large"><span>BOOK</span><strong>{{ book.title }}</strong><small>{{ book.author }}</small></div>{% endif %}
+  </div>
+  <div class="detail-content">
+    <p class="eyebrow">BOOK DETAILS</p><h1>{{ book.title }}</h1><p class="detail-author">by {{ book.author }}</p>
+    <h3>Description</h3><p class="detail-description">{{ book.description|default:"No description provided."|linebreaksbr }}</p>
+    <p class="muted small">Added {{ book.created_at|date:"F j, Y" }}</p>
+    <div class="form-actions"><a class="btn btn-secondary" href="{% url 'book_update' book.pk %}">Edit Book</a><a class="btn btn-danger" href="{% url 'book_delete' book.pk %}">Delete Book</a></div>
+  </div>
+</section>
+{% endblock %}

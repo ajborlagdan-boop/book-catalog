@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">BOOK MANAGER</p>
+  <h1>Welcome to the Book Catalog</h1>
+  <p class="hero-copy">Manage your book collection with ease. Add new books, view your catalog, and edit details.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{% url 'book_create' %}">Add New Book</a>
+    <a class="btn btn-success" href="{% url 'book_list' %}">View Book List</a>
+  </div>
+  <p class="count-note">{{ book_count }} book{{ book_count|pluralize }} in your collection</p>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Book Catalog{% endblock %} | Book Manager</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{% url 'home' %}">Book Manager</a>
+    <a class="nav-link" href="{% url 'book_list' %}">View Books</a>
+  </nav>
+  <main class="container">
+    {% if messages %}
+      {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Book Manager <span>•</span> Your personal book catalog</footer>
+</body>
+</html>

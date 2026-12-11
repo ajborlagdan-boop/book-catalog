@@ -1,0 +1,8 @@
+Django>=5.1,<6.0
+Pillow>=10.0
+python-dotenv>=1.0
+
+# Optional database drivers (install the one matching your chosen backend):
+# PostgreSQL: psycopg[binary]>=3.2
+# MySQL: mysqlclient>=2.2
+# Oracle: oracledb>=2.0

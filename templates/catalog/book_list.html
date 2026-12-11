@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Book Catalog{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">YOUR COLLECTION</p><h1>Book Catalog</h1><p class="muted">Browse and manage your saved books.</p></div>
+  <a class="btn btn-primary" href="{% url 'book_create' %}">+ Add New Book</a>
+</div>
+<form class="search-form" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search by title or author...">
+  <button class="btn btn-dark" type="submit">Search</button>
+  {% if query %}<a class="btn btn-light" href="{% url 'book_list' %}">Clear</a>{% endif %}
+</form>
+{% if books %}
+<div class="book-grid">
+  {% for book in books %}
+  <article class="book-card">
+    <a class="cover-link" href="{% url 'book_detail' book.pk %}">
+      {% if book.cover_image %}<img class="book-cover" src="{{ book.cover_image.url }}" alt="Cover of {{ book.title }}">
+      {% else %}<div class="cover-placeholder"><span>BOOK</span><strong>{{ book.title|truncatechars:28 }}</strong><small>{{ book.author|truncatechars:25 }}</small></div>{% endif %}
+    </a>
+    <div class="book-info">
+      <h2>{{ book.title }}</h2><p class="author">by {{ book.author }}</p>
+      <p class="description">{{ book.description|default:"No description provided."|truncatechars:95 }}</p>
+    </div>
+    <div class="card-actions">
+      <a class="btn btn-secondary" href="{% url 'book_update' book.pk %}">Edit</a>
+      <a class="btn btn-primary" href="{% url 'book_detail' book.pk %}">View</a>
+      <a class="btn btn-danger" href="{% url 'book_delete' book.pk %}">Delete</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">▤</div><h2>No books found</h2><p>{% if query %}Try another search term.{% else %}Start building your catalog by adding your first book.{% endif %}</p><a class="btn btn-primary" href="{% url 'book_create' %}">Add New Book</a></div>
+{% endif %}
+{% endblock %}
